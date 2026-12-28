@@ -2,6 +2,16 @@
 
 A custom Gruvbox Dark theme for Fluidd with warm colors, flat surfaces, consistent typography and responsive desktop and mobile layouts.
 
+## Screenshots
+
+### Desktop
+
+![Fluidd Gruvbox desktop](screenshot/desktop.png)
+
+### Mobile
+
+<img src="screenshot/mobile.png" alt="Fluidd Gruvbox mobile" width="360">
+
 ## Installation
 
 Copy `.fluidd-theme/custom.css` into `~/printer_data/config/.fluidd-theme/custom.css` on the printer host. Enable Fluidd's native dark mode and refresh the browser. Back up any existing custom CSS first.
