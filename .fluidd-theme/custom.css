@@ -1386,3 +1386,20 @@ html:not(#gb-unused) [style*="drop-shadow"] {
     background-size: contain !important;
     background-position: center bottom !important;
 }
+
+/* Mobile: Fluidd omits .toolbar-logo from the DOM. Keep the menu button
+   intact and add the robot inside the existing printer title link. */
+.theme--dark .v-app-bar .v-toolbar__content:not(:has(> .toolbar-logo)) .printer-title > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    max-width: 100%;
+}
+.theme--dark .v-app-bar .v-toolbar__content:not(:has(> .toolbar-logo)) .printer-title > a::before {
+    content: "";
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    flex: 0 0 24px;
+    background: url("/server/files/config/.fluidd-theme/robot.png") center / contain no-repeat;
+}
