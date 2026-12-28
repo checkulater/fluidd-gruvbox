@@ -10,7 +10,7 @@ A custom Gruvbox Dark theme for Fluidd with warm colors, flat surfaces, consiste
 
 ### Mobile
 
-<img src="screenshot/mobile.png" alt="Fluidd Gruvbox mobile" width="360">
+<img src="screenshot/mobile.png?v=2" alt="Fluidd Gruvbox mobile" width="360">
 
 ## Installation
 
