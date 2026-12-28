@@ -1364,3 +1364,25 @@ html:not(#gb-unused) [style*="drop-shadow"] {
         line-height: var(--gb-type-leading) !important;
     }
 }
+
+/* Gruvbox Robot Logo */
+
+.theme--dark .toolbar-logo .logo-wrapper {
+    visibility: hidden !important;
+}
+
+.theme--dark .toolbar-logo {
+    background-image: url("/server/files/config/.fluidd-theme/robot.png") !important;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+}
+
+.toolbar-logo svg {
+    visibility: hidden !important;
+}
+
+.toolbar-logo {
+    background-size: contain !important;
+    background-position: center bottom !important;
+}
