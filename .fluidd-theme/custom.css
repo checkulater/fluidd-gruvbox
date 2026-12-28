@@ -1388,12 +1388,9 @@ html:not(#gb-unused) [style*="drop-shadow"] {
 }
 
 /* Mobile navigation drawer logo */
-.theme--dark .v-navigation-drawer .d-flex.justify-center.align-center > a:has(svg) {
-    display: flex !important;
-    width: 40px !important;
-    height: 40px !important;
+.v-navigation-drawer .app-logo {
     background: url("/server/files/config/.fluidd-theme/robot.png") center / contain no-repeat !important;
 }
-.theme--dark .v-navigation-drawer .d-flex.justify-center.align-center > a:has(svg) svg {
+.v-navigation-drawer .app-logo > svg {
     visibility: hidden !important;
 }
