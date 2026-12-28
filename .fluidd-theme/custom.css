@@ -1387,15 +1387,13 @@ html:not(#gb-unused) [style*="drop-shadow"] {
     background-position: center bottom !important;
 }
 
-/* Mobile navigation drawer: replace the native logo only. */
-.theme--dark .v-navigation-drawer .d-flex.justify-center.align-center > a:has(.logo-wrapper) {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    background: url("/server/files/config/.fluidd-theme/robot.png") center / contain no-repeat;
+/* Mobile navigation drawer logo */
+.theme--dark .v-navigation-drawer .d-flex.justify-center.align-center > a:has(svg) {
+    display: flex !important;
+    width: 40px !important;
+    height: 40px !important;
+    background: url("/server/files/config/.fluidd-theme/robot.png") center / contain no-repeat !important;
 }
-.theme--dark .v-navigation-drawer .d-flex.justify-center.align-center > a:has(.logo-wrapper) .logo-wrapper {
+.theme--dark .v-navigation-drawer .d-flex.justify-center.align-center > a:has(svg) svg {
     visibility: hidden !important;
 }
