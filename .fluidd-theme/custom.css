@@ -1,0 +1,1366 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap");
+
+/* ==========================================================================
+   FLUIDD — GRUVBOX DARK 1.0 FINAL
+   Release stylesheet — reviewed, mobile revision 3
+   Palette-driven surfaces, typography and icon accents.
+
+   Background image:
+   The root application layers are transparent by design. Avoid setting the
+   `background` shorthand or `background-image` on body/#app/.v-main wrappers.
+   Keep Fluidd's native Dark Mode enabled.
+   ========================================================================== */
+
+/* 01. THEME TOKENS
+   -------------------------------------------------------------------------- */
+:root {
+    /* Gruvbox dark surfaces */
+    --gb-bg0:                 #1d2021; /* darkest canvas */
+    --gb-bg1:                 #282828; /* cards / panel bodies */
+    --gb-bg2:                 #3c3836; /* title bars / selected surfaces */
+    --gb-bg3:                 #504945; /* borders / hover surfaces */
+    --gb-bg4:                 #665c54; /* raised details */
+
+    /* Text */
+    --gb-fg:                  #ebdbb2;
+    --gb-fg-soft:             #d5c4a1;
+    --gb-fg-muted:            #bdae93;
+    --gb-fg-dim:              #a89984;
+
+    /* Gruvbox accents */
+    --gb-red:                 #fb4934;
+    --gb-green:               #b8bb26;
+    --gb-yellow:              #fabd2f;
+    --gb-blue:                #83a598;
+
+    /* Semantic states */
+    --gb-status-ok:           var(--gb-green);
+    --gb-status-warn:         var(--gb-yellow);
+    --gb-status-error:        var(--gb-red);
+
+    /* Macro category counts and settings controls */
+    --gb-chip-bg:             var(--gb-bg3);
+    --gb-chip-fg:             var(--gb-fg-soft);
+
+    /* Shared secondary headers and nested section spacing */
+    --gb-subheader-bg:        var(--gb-panel-bg); /* match panel body */
+    --gb-subheader-control:   24px;
+    --gb-subheader-icon:      16px;
+    --gb-subheader-height:    calc(var(--gb-subheader-control) + 2 * var(--gb-space-xs) + var(--gb-border-width));
+    --gb-subheader-font:      var(--gb-type-control);
+    --gb-subheader-leading:   1.25;
+    --gb-table-heading-bg:    var(--gb-subheader-bg); /* shared secondary surface */
+    --gb-table-heading-height: var(--gb-subheader-height);
+    --gb-subheader-fg:        var(--gb-yellow);
+    --gb-table-heading-fg:    var(--gb-subheader-fg);
+    --gb-neutral-status-fg:   var(--gb-fg);
+    --gb-section-gap:         var(--gb-space-sm);
+    --gb-section-divider:     var(--gb-border);
+
+    /* Macro button geometry */
+    --gb-macro-height:        var(--gb-control-height);
+    --gb-macro-touch-height:  var(--gb-control-touch);
+    --gb-macro-padding:       var(--gb-space-sm);
+    --gb-macro-gap:           var(--gb-space-md);
+    --gb-macro-split-gap:     var(--gb-nav-marker);
+    --gb-macro-arrow-width:   28px;
+
+    /* Switches */
+    --gb-switch-off-track:    var(--gb-bg3);
+    --gb-switch-off-thumb:    var(--gb-fg-dim);
+    --gb-switch-on-track:     color-mix(in srgb, var(--gb-yellow) 42%, transparent);
+    --gb-switch-on-thumb:     var(--gb-yellow);
+
+    /* Thermal graph colours are configured in Fluidd, not CSS.
+       RGB: extruder 251,73,52; bed 254,128,25; exhaust 184,187,38;
+       beacon 250,189,47; EBB36 131,165,152; Octopus 211,134,155;
+       gantry 142,192,124; Raspberry Pi 168,153,132. */
+
+    /* Component surfaces */
+    --gb-sidebar-bg:          color-mix(in srgb, var(--gb-bg2) 97%, transparent);
+    --gb-appbar-bg:           var(--gb-sidebar-bg);
+    --gb-nav-active-bg:       color-mix(in srgb, var(--gb-bg2) 84%, var(--gb-fg) 16%);
+    --gb-panel-bg:            var(--gb-bg1);
+    --gb-titlebar-bg:         var(--gb-bg2);
+    --gb-input-bg:            var(--gb-bg0);
+    --gb-border:              var(--gb-bg3);
+
+    /* Floating menus: warm surfaces and subtle interaction states. */
+    --gb-menu-bg:             var(--gb-bg2);
+    --gb-menu-hover:          var(--gb-bg3);
+    --gb-menu-selected:       var(--gb-bg4);
+    --gb-menu-icon:           var(--gb-fg-muted);
+
+    /* Typography: IBM Plex Sans for UI, JetBrains Mono for code.
+       Google Fonts are requested over the network; local fallbacks are used offline. */
+    --gb-font-ui:             "IBM Plex Sans", "Inter", "Roboto", "Noto Sans",
+                            "Segoe UI", sans-serif;
+    --gb-font-mono:           "JetBrains Mono", "Iosevka", "Fira Code",
+                            "Roboto Mono", "DejaVu Sans Mono", monospace;
+
+    /* Type scale: preserve hierarchy; compact controls remain compact. */
+    --gb-type-body:           14px;
+    --gb-type-title:          16px;
+    --gb-type-control:        13px;
+    --gb-type-small:          12px;
+    --gb-type-code:           13px;
+    --gb-type-leading:        1.5;
+
+    /* Shape and depth */
+    --gb-radius:              6px;
+    --gb-border-width:        1px;
+    --gb-space-xs:            4px;
+    --gb-space-sm:            8px;
+    --gb-space-md:            12px;
+    --gb-nav-marker:          3px;
+    --gb-scrollbar-size:      var(--gb-space-sm);
+
+    /* Shared control geometry: compact desktop, comfortable touch targets. */
+    --gb-control-height:      30px;
+    --gb-control-touch:       44px;
+    --gb-control-gap:         var(--gb-space-xs);
+    --gb-control-padding:     var(--gb-space-sm);
+    --gb-title-icon-size:     20px;
+    --gb-action-icon-size:    18px;
+    --gb-step-min-width:      32px;
+    --gb-header-height:       32px;
+    --gb-header-gap:          6px;
+    --gb-header-padding:      var(--gb-space-xs);
+    --gb-step-selected-bg:    var(--gb-bg4);
+    --gb-step-selected-fg:    var(--gb-fg);
+
+    /* Button interaction states */
+    --gb-button-bg:           var(--gb-bg3);
+    --gb-header-button-bg:    transparent;
+    --gb-button-active:       var(--gb-yellow);
+    --gb-button-disabled:     var(--gb-bg2);
+    --gb-button-disabled-fg:  var(--gb-fg-dim);
+}
+
+/* 02. APPLICATION CANVAS — PRESERVE FLUIDD BACKGROUND IMAGE
+   -------------------------------------------------------------------------- */
+html {
+    background-color: var(--gb-bg0); /* fallback only */
+    color: var(--gb-fg);
+    scrollbar-color: var(--gb-bg3) var(--gb-bg0);
+    font-family: var(--gb-font-ui);
+}
+
+body,
+#app,
+.v-application,
+.v-application--wrap,
+.v-main,
+.v-main__wrap,
+.v-content,
+.v-content__wrap {
+    background-color: transparent !important;
+    color: var(--gb-fg) !important;
+}
+
+/* Do not apply a background shorthand to the root layers above. */
+
+/* 03. APP HEADER AND SIDEBAR
+   -------------------------------------------------------------------------- */
+.v-application .v-app-bar,
+.v-application .v-app-bar.v-toolbar {
+    background-color: var(--gb-appbar-bg) !important;
+    color: var(--gb-fg) !important;
+    border-bottom: var(--gb-border-width) solid var(--gb-border) !important;
+}
+
+/* The logo tile matches the standard panel title surface, not the active navigation item. */
+.v-application .toolbar-logo,
+.v-application .v-app-bar .toolbar-logo {
+    background-color: var(--gb-titlebar-bg) !important;
+}
+
+.v-application .v-navigation-drawer,
+.v-application .v-navigation-drawer__content {
+    background-color: var(--gb-sidebar-bg) !important;
+    color: var(--gb-fg) !important;
+    border-right: none !important;
+}
+
+.v-navigation-drawer .v-list {
+    background-color: transparent !important;
+}
+
+.v-navigation-drawer .v-list-item {
+    color: var(--gb-fg-muted) !important;
+    border-radius: var(--gb-radius) !important;
+}
+
+.v-navigation-drawer .v-list-item:hover {
+    background-color: var(--gb-bg2) !important;
+    color: var(--gb-fg) !important;
+}
+
+.v-navigation-drawer .v-list-item--active {
+    background-color: var(--gb-nav-active-bg) !important;
+    color: var(--gb-yellow) !important;
+    border-left: var(--gb-nav-marker) solid var(--gb-yellow) !important;
+    padding-left: calc(var(--gb-space-xs) * 4 - var(--gb-nav-marker)) !important;
+}
+
+/* The active fill is explicit; avoid Vuetify adding a second tint. */
+.v-navigation-drawer .v-list-item--active::before {
+    opacity: 0 !important;
+}
+
+.v-navigation-drawer .v-list-item .v-icon:where(:not([style*="color"], .v-icon--disabled, .v-btn--disabled .v-icon, :disabled .v-icon)) {
+    color: var(--gb-fg-muted) !important;
+}
+
+.v-navigation-drawer .v-list-item:hover .v-icon:where(:not([style*="color"], .v-icon--disabled, .v-btn--disabled .v-icon, :disabled .v-icon)) {
+    color: var(--gb-yellow) !important;
+}
+
+/* 04. CARDS, PANELS AND TITLE BARS
+   -------------------------------------------------------------------------- */
+.v-application .v-card,
+.v-application .v-sheet.v-card,
+.v-application .v-expansion-panel,
+.fluidd .panel,
+.fluidd .card {
+    background-color: var(--gb-panel-bg) !important;
+    color: var(--gb-fg) !important;
+    border: var(--gb-border-width) solid var(--gb-border) !important;
+    border-radius: var(--gb-radius) !important;
+}
+
+/* One outer frame per panel. Inner structural surfaces are square and
+   borderless; retain independent input, button, camera and popup frames.
+   Do not change overflow: tables must remain independently scrollable. */
+.v-application .v-card :is(.v-card, .v-sheet.v-card, .v-sheet--outlined, .v-card__text, .v-card__actions, .v-data-table, .v-simple-table, .v-data-table__wrapper, .v-toolbar:not(.v-app-bar)),
+.fluidd :is(.panel, .card) :is(.panel, .card, .v-data-table, .v-simple-table, .v-data-table__wrapper) {
+    border: 0 !important;
+    border-radius: 0 !important;
+}
+
+/* Main title bars use Gruvbox dark2; secondary headers are styled below. */
+.v-application .v-card__title,
+.v-application .v-toolbar:not(.v-app-bar),
+.fluidd .panel-header,
+.fluidd .panel-title {
+    background-color: var(--gb-titlebar-bg) !important;
+    color: var(--gb-fg) !important;
+    border-color: var(--gb-border) !important;
+}
+
+/* Shared title-bar icon geometry. Preserve glyphs and semantic colours.
+   Inline font sizes from Vuetify are intentionally overridden here. */
+.v-application :is(.v-card__title, .v-expansion-panel-header, .v-toolbar:not(.v-app-bar), .panel-header, .panel-title) .v-icon {
+    font-size: var(--gb-title-icon-size) !important;
+    width: var(--gb-title-icon-size) !important;
+    height: var(--gb-title-icon-size) !important;
+    line-height: 1 !important;
+    flex-shrink: 0;
+}
+
+.v-application :is(.v-card__title, .v-expansion-panel-header, .v-toolbar:not(.v-app-bar), .panel-header, .panel-title) .v-btn .v-icon,
+.v-application .v-expansion-panel-header__icon .v-icon {
+    font-size: var(--gb-action-icon-size) !important;
+    width: var(--gb-action-icon-size) !important;
+    height: var(--gb-action-icon-size) !important;
+}
+
+/* Shared header controls: normalize the actual button box, not just height.
+   Adjacent controls may be wrapped in menus or tooltip activators. */
+.v-application :is(.v-card__title, .v-expansion-panel-header, .v-toolbar:not(.v-app-bar), .panel-header, .panel-title) .v-btn:not(.v-btn--fab):not(.v-tab) {
+    box-sizing: border-box;
+    height: var(--gb-header-height) !important;
+    min-height: var(--gb-header-height) !important;
+    max-height: none !important;
+    margin: 0 calc(var(--gb-header-gap) / 2) !important;
+    padding-inline: var(--gb-control-padding) !important;
+    border-radius: var(--gb-radius) !important;
+    align-self: center;
+    flex-shrink: 0;
+}
+
+.v-application :is(.v-card__title, .v-expansion-panel-header, .v-toolbar:not(.v-app-bar), .panel-header, .panel-title) .v-btn--icon:not(.v-btn--fab) {
+    width: var(--gb-header-height) !important;
+    min-width: var(--gb-header-height) !important;
+    padding: 0 !important;
+}
+
+.v-application :is(.v-card__title, .v-expansion-panel-header, .v-toolbar:not(.v-app-bar), .panel-header, .panel-title) .v-btn > .v-btn__content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+/* Allow the toolbar to grow with its controls, including on touch screens. */
+.v-application .v-card .v-toolbar:not(.v-app-bar),
+.v-application .v-card .v-toolbar:not(.v-app-bar) > .v-toolbar__content {
+    height: auto !important;
+    min-height: calc(var(--gb-header-height) + 2 * var(--gb-header-padding));
+}
+.v-application .v-card .v-toolbar:not(.v-app-bar) > .v-toolbar__content {
+    padding-block: var(--gb-header-padding) !important;
+    align-items: center;
+}
+
+/* Avoid painting the inner toolbar content separately. */
+.v-application .v-toolbar__content {
+    color: inherit;
+}
+
+/* Shared expansion headers: compact in both open and closed states.
+   Keep the main card title geometry independent of secondary headers. */
+.v-application .v-expansion-panel-header,
+.v-application .v-expansion-panel-header.v-expansion-panel-header--active {
+    background-color: var(--gb-subheader-bg) !important;
+    color: var(--gb-fg) !important;
+    border: 0 !important;
+    border-bottom: var(--gb-border-width) solid transparent !important;
+    min-height: var(--gb-subheader-height) !important;
+    height: auto !important;
+    padding: var(--gb-space-xs) var(--gb-space-md) !important;
+    align-items: center !important;
+    line-height: var(--gb-subheader-leading) !important;
+    box-sizing: border-box;
+}
+
+.v-application .v-expansion-panel-header.v-expansion-panel-header .v-btn:not(.v-btn--fab):not(.v-tab) {
+    height: var(--gb-subheader-control) !important;
+    min-height: var(--gb-subheader-control) !important;
+}
+
+.v-application .v-expansion-panel-header.v-expansion-panel-header .v-btn--icon:not(.v-btn--fab) {
+    width: var(--gb-subheader-control) !important;
+    min-width: var(--gb-subheader-control) !important;
+}
+
+.v-application .v-expansion-panel-header.v-expansion-panel-header .v-icon {
+    font-size: var(--gb-subheader-icon) !important;
+    width: var(--gb-subheader-icon) !important;
+    height: var(--gb-subheader-icon) !important;
+}
+
+/* Secondary section headings share the table heading accent and divider.
+   Closed sections retain only the existing section boundary. */
+.v-application .v-card .v-expansion-panel-header {
+    color: var(--gb-subheader-fg) !important;
+    font-size: var(--gb-subheader-font) !important;
+}
+
+.v-application .v-card .v-expansion-panel-header.v-expansion-panel-header--active {
+    border-bottom: var(--gb-border-width) solid var(--gb-section-divider) !important;
+}
+
+/* Equal vertical breathing room around expanded content. */
+.v-application .v-expansion-panel-content__wrap {
+    padding-block: var(--gb-section-gap) !important;
+}
+
+/* Consistent surfaces inside cards */
+.v-application .v-card__text,
+.v-application .v-card__subtitle,
+.v-application .v-card .v-sheet,
+.v-application .v-card .v-list {
+    background-color: var(--gb-panel-bg) !important;
+    color: var(--gb-fg) !important;
+}
+
+/* Consistent list typography */
+.v-application .v-list-item__title {
+    color: var(--gb-fg) !important;
+}
+
+.v-application .v-list-item__subtitle {
+    color: var(--gb-fg-muted) !important;
+}
+
+/* 05. TYPOGRAPHY
+   -------------------------------------------------------------------------- */
+.v-application,
+.v-application button,
+.v-application input,
+.v-application textarea,
+.v-application select,
+.v-application .v-label,
+.v-application .v-card,
+.v-application .v-list-item {
+    font-family: var(--gb-font-ui) !important;
+    letter-spacing: 0.005em;
+    font-variant-numeric: tabular-nums;
+}
+
+.v-application .v-card__title,
+.v-application .v-expansion-panel-header,
+.fluidd .panel-header,
+.fluidd .panel-title {
+    font-weight: 600 !important;
+    letter-spacing: 0.01em;
+}
+
+/* Scope size rules to text-bearing components; do not resize icon fonts,
+   editor widgets, large telemetry readouts or the application logo. */
+.v-application {
+    font-size: var(--gb-type-body);
+    line-height: var(--gb-type-leading);
+}
+
+.v-application :is(.v-card__title, .v-card .v-toolbar__title, .panel-title, .panel-header) {
+    font-size: var(--gb-type-title) !important;
+}
+
+.v-application :is(.v-data-table, .v-simple-table) td,
+.v-application .v-list-item__title {
+    font-size: var(--gb-type-body);
+}
+
+.v-application .v-list-item__subtitle {
+    font-size: var(--gb-type-small);
+}
+
+.v-application .v-btn:not(.v-btn--icon):not(.v-btn--fab):not(.v-tab):not(.v-size--x-small):not(.v-size--small):not(.v-size--large):not(.v-size--x-large) {
+    font-size: var(--gb-type-control) !important;
+}
+
+.v-application .v-btn-toggle:not(.v-btn-toggle--group) > .v-btn {
+    font-size: var(--gb-type-small) !important;
+}
+
+.v-application .secondary--text,
+.v-application .text--secondary {
+    color: var(--gb-fg-muted) !important;
+}
+
+.cm-editor,
+.CodeMirror,
+pre,
+code,
+.v-application .monospace {
+    font-family: var(--gb-font-mono) !important;
+}
+
+/* 06. TABLES
+   -------------------------------------------------------------------------- */
+/* All Vuetify tables share one heading surface and height, including
+   dense tables (Thermals) and standard tables (History, Files, Idle). */
+.v-application :is(.v-data-table, .v-simple-table, .v-data-table__wrapper) {
+    background-color: var(--gb-panel-bg) !important;
+    color: var(--gb-fg) !important;
+}
+
+.v-application :is(.v-data-table, .v-simple-table) thead,
+.v-application :is(.v-data-table, .v-simple-table) thead tr,
+.v-application :is(.v-data-table, .v-simple-table) thead th {
+    background-color: var(--gb-table-heading-bg) !important;
+    color: var(--gb-table-heading-fg) !important;
+    border-color: var(--gb-section-divider) !important;
+    font-weight: 600 !important;
+}
+
+/* Normalize dense and default headings without changing data rows. */
+.v-application :is(.v-data-table, .v-simple-table) > .v-data-table__wrapper > table > thead > tr > th,
+.v-application :is(.v-data-table, .v-simple-table) thead > tr > th {
+    border-bottom: var(--gb-border-width) solid var(--gb-section-divider) !important;
+    box-sizing: border-box;
+    height: var(--gb-table-heading-height) !important;
+    padding-block: 0 !important;
+    vertical-align: middle !important;
+    font-size: var(--gb-subheader-font) !important;
+    line-height: var(--gb-subheader-leading) !important;
+}
+
+/* Keep sortable labels and their arrows on the same vertical centreline.
+   Preserve native horizontal column alignment and table layout. */
+.v-application :is(.v-data-table, .v-simple-table) thead th :is(span, .v-icon) {
+    vertical-align: middle !important;
+}
+
+.v-application :is(.v-data-table, .v-simple-table) thead th .v-icon {
+    line-height: 1 !important;
+}
+
+.v-application :is(.v-data-table, .v-simple-table) td {
+    background-color: var(--gb-panel-bg) !important;
+    color: var(--gb-fg-soft) !important;
+    border-color: var(--gb-bg2) !important;
+}
+
+.v-application :is(.v-data-table, .v-simple-table) tbody tr:hover td {
+    background-color: var(--gb-bg2) !important;
+}
+
+/* 07. INPUTS, SELECTS, MENUS AND DIALOGS
+   -------------------------------------------------------------------------- */
+/* Text fields and selects: paint only the outer slot.
+   Outlined fields already have a native fieldset; never draw a second border
+   on the nested select slot or behind the floating label. */
+.v-application .v-text-field > .v-input__control > .v-input__slot {
+    background-color: var(--gb-input-bg) !important;
+    border-radius: var(--gb-radius) !important;
+}
+
+/* Non-outlined fields need their own frame. */
+.v-application .v-text-field:not(.v-text-field--outlined) > .v-input__control > .v-input__slot {
+    border: var(--gb-border-width) solid var(--gb-border) !important;
+}
+
+/* Remove Vuetify's native underline: the outer slot already provides
+   a complete frame. Focus and validation use the frame colours below. */
+.v-application .v-text-field:not(.v-text-field--outlined) > .v-input__control > .v-input__slot::before,
+.v-application .v-text-field:not(.v-text-field--outlined) > .v-input__control > .v-input__slot::after {
+    border: 0 !important;
+}
+
+/* Outlined fields use Vuetify's fieldset as their single frame. */
+.v-application .v-text-field--outlined fieldset {
+    background-color: transparent !important;
+    border-color: var(--gb-border) !important;
+    border-width: var(--gb-border-width) !important;
+    border-radius: var(--gb-radius) !important;
+}
+
+.v-application .v-select__slot {
+    background-color: transparent !important;
+    border: 0 !important;
+}
+
+.v-application input,
+.v-application textarea,
+.v-application .v-select__selection,
+.v-application .v-label {
+    color: var(--gb-fg) !important;
+}
+
+.v-application .v-text-field:not(.v-text-field--outlined).v-input--is-focused > .v-input__control > .v-input__slot,
+.v-application .v-text-field--outlined.v-input--is-focused fieldset {
+    border-color: var(--gb-yellow) !important;
+}
+
+/* Preserve validation feedback on the single field outline. */
+.v-application .v-text-field--outlined.error--text fieldset,
+.v-application .v-text-field:not(.v-text-field--outlined).error--text > .v-input__control > .v-input__slot {
+    border-color: var(--gb-status-error) !important;
+}
+
+.v-dialog,
+.v-dialog .v-card,
+.v-overlay__content {
+    background-color: var(--gb-panel-bg) !important;
+    color: var(--gb-fg) !important;
+    border-color: var(--gb-border) !important;
+}
+
+/* Floating menus — one opaque surface, including list padding and
+   nested card/sheet wrappers. Only the popup owns the outer frame. */
+html .v-application :is(.v-menu__content, .v-autocomplete__content),
+html :is(.v-menu__content, .v-autocomplete__content) {
+    background: var(--gb-menu-bg) !important;
+    color: var(--gb-fg) !important;
+    border: var(--gb-border-width) solid var(--gb-border) !important;
+    border-radius: var(--gb-radius) !important;
+}
+
+html .v-application :is(.v-menu__content, .v-autocomplete__content)
+    :is(.v-list, .v-sheet, .v-card, .v-card__text, .v-card__actions,
+        .v-list-item-group, .v-list-item__content),
+html :is(.v-menu__content, .v-autocomplete__content)
+    :is(.v-list, .v-sheet, .v-card, .v-card__text, .v-card__actions,
+        .v-list-item-group, .v-list-item__content) {
+    background: var(--gb-menu-bg) !important;
+    color: var(--gb-fg) !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+}
+
+/* Transparent item content lets hover and selected fills cover the row. */
+html .v-application :is(.v-menu__content, .v-autocomplete__content) .v-list-item__content,
+html :is(.v-menu__content, .v-autocomplete__content) .v-list-item__content {
+    background: transparent !important;
+}
+
+:is(.v-menu__content, .v-autocomplete__content) .v-list-item {
+    background-color: var(--gb-menu-bg) !important;
+    color: var(--gb-fg) !important;
+}
+
+/* Replace native grey hover overlays with the shared Gruvbox surfaces. */
+:is(.v-menu__content, .v-autocomplete__content) .v-list-item::before {
+    opacity: 0 !important;
+}
+
+html .v-application :is(.v-menu__content, .v-autocomplete__content) .v-list-item:not(.v-list-item--disabled):is(:hover, :focus-visible, .v-list-item--highlighted) {
+    background-color: var(--gb-menu-hover) !important;
+}
+
+html .v-application :is(.v-menu__content, .v-autocomplete__content) .v-list-item:is(.v-list-item--active, [aria-selected="true"]) {
+    background-color: var(--gb-menu-selected) !important;
+}
+
+:is(.v-menu__content, .v-autocomplete__content) .v-list-item:focus-visible {
+    outline: var(--gb-border-width) solid var(--gb-yellow);
+    outline-offset: calc(-1 * var(--gb-border-width));
+}
+
+/* Neutral action icons only; preserve semantic status and inline RGB icons. */
+:is(.v-menu__content, .v-autocomplete__content) .v-list-item .v-icon:not([style*="color"]):not(.success--text):not(.warning--text):not(.error--text):not(.info--text):not(.green--text):not(.red--text):not(.yellow--text):not(.orange--text):not(.blue--text) {
+    color: var(--gb-menu-icon) !important;
+    font-size: var(--gb-action-icon-size) !important;
+}
+
+/* Remove hard dividers only inside floating menus. */
+html .v-application :is(.v-menu__content, .v-autocomplete__content) :is(.v-divider, hr),
+html :is(.v-menu__content, .v-autocomplete__content) :is(.v-divider, hr) {
+    border: 0 !important;
+    margin-block: 0 !important;
+}
+
+/* 08. BUTTONS, TABS AND STATUS COLOURS
+   -------------------------------------------------------------------------- */
+/* All Vuetify buttons share a borderless surface, including outlined
+   variants and segmented controls. Keep keyboard focus outlines intact. */
+.v-application .v-btn,
+.v-application .v-btn-toggle > .v-btn {
+    border: 0 !important;
+}
+
+/* Outlined actions retain their semantic text colour but gain a soft fill. */
+.v-application .v-btn.v-btn--outlined:not(.v-btn--disabled):not(:disabled) {
+    background-color: var(--gb-button-bg) !important;
+    border-radius: var(--gb-radius) !important;
+}
+
+.v-application .v-btn:not(.v-btn--text):not(.v-btn--outlined) {
+    background-color: var(--gb-button-bg) !important;
+    color: var(--gb-fg) !important;
+    border-radius: var(--gb-radius) !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+}
+
+.v-application .v-btn.primary:not(.v-btn--text):not(.v-btn--outlined) {
+    background-color: var(--gb-yellow) !important;
+    color: var(--gb-bg0) !important;
+}
+
+.v-application .v-btn.success:not(.v-btn--text):not(.v-btn--outlined) {
+    background-color: var(--gb-green) !important;
+    color: var(--gb-bg0) !important;
+}
+
+.v-application .v-btn.warning:not(.v-btn--text):not(.v-btn--outlined) {
+    background-color: var(--gb-status-warn) !important;
+    color: var(--gb-bg0) !important;
+}
+
+.v-application .v-btn.error:not(.v-btn--text):not(.v-btn--outlined) {
+    background-color: var(--gb-red) !important;
+    color: var(--gb-bg0) !important;
+}
+
+/* Hover and pressed feedback; keep semantic button colours intact. */
+.v-application .v-btn:not(.v-btn--disabled):not(:disabled):hover {
+    filter: brightness(1.12);
+}
+
+.v-application .v-btn:not(.v-btn--disabled):not(:disabled):active {
+    filter: brightness(0.9);
+}
+
+.v-application .v-btn:focus-visible {
+    outline: var(--gb-border-width) solid var(--gb-button-active);
+    outline-offset: var(--gb-border-width);
+}
+
+.v-application .v-tab {
+    color: var(--gb-fg-muted) !important;
+}
+
+.v-application .v-tab--active,
+.v-application .primary--text {
+    color: var(--gb-yellow) !important;
+}
+
+.v-application .success--text { color: var(--gb-green) !important; }
+.v-application .warning--text { color: var(--gb-status-warn) !important; }
+.v-application .error--text   { color: var(--gb-red) !important; }
+.v-application .info--text    { color: var(--gb-blue) !important; }
+
+.state-printing,
+.printing,
+.status-printing { color: var(--gb-green) !important; }
+
+.state-paused,
+.paused,
+.status-paused { color: var(--gb-yellow) !important; }
+
+.state-error,
+.error-state,
+.status-error { color: var(--gb-red) !important; }
+
+/* Neutral printer states use the normal warm heading text, not an accent.
+   Keep semantic warning/error/success utilities independent. */
+.v-application :is(.state-idle, .idle, .status-idle, .state-ready, .status-ready) {
+    color: var(--gb-neutral-status-fg) !important;
+}
+
+/* Fluidd may render neutral state labels using Vuetify text utilities.
+   Normalize those utilities only in panel headings, not disabled controls. */
+.v-application :is(.v-card__title, .v-toolbar:not(.v-app-bar), .panel-header, .panel-title) :is(.secondary--text, .text--secondary, .grey--text):not(.v-icon):not(.v-btn):not(.v-btn--disabled):not(.success--text):not(.warning--text):not(.error--text):not(.info--text):not(.primary--text) {
+    color: var(--gb-neutral-status-fg) !important;
+}
+
+/* Equal-width segmented selectors (movement distance, Z-offset and other
+   Vuetify button toggles). Do not apply to ordinary action or macro groups. */
+.v-application .v-btn-toggle:not(.v-btn-toggle--group) {
+    display: inline-flex;
+    gap: var(--gb-control-gap);
+    max-width: 100%;
+    flex-wrap: wrap;
+    background: transparent !important;
+}
+
+.v-application .v-btn-toggle:not(.v-btn-toggle--group) > .v-btn {
+    flex: 1 0 var(--gb-step-min-width) !important;
+    min-width: var(--gb-step-min-width) !important;
+    height: var(--gb-control-height) !important;
+    padding-inline: var(--gb-space-xs) !important;
+    border-radius: var(--gb-radius) !important;
+    margin: 0 !important;
+    font-variant-numeric: tabular-nums;
+}
+
+.v-application .v-btn-toggle > .v-btn.v-btn--active:not(.v-btn--disabled):not(:disabled) {
+    background-color: var(--gb-step-selected-bg) !important;
+    color: var(--gb-step-selected-fg) !important;
+}
+
+/* Standalone icon actions in panel bodies (reset, movement, etc.).
+   Header rules below retain their own transparent surface. */
+.v-application .v-card :is(.v-card__text, .v-card__actions) .v-btn--icon:not(.primary):not(.success):not(.warning):not(.error):not(.info):not(.v-btn--fab) {
+    background-color: var(--gb-button-bg) !important;
+}
+
+/* Keep icon content centred without changing the icon font or artwork. */
+.v-application .v-btn--icon > .v-btn__content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Shared chip palette, excluding explicitly coloured status chips. */
+.v-application .v-chip:not(.primary):not(.success):not(.warning):not(.error):not(.info):not([style*="background-color"]) {
+    background-color: var(--gb-chip-bg) !important;
+    color: var(--gb-chip-fg) !important;
+}
+
+/* Header actions are flat; body actions retain a visible Gruvbox fill.
+   Local variables also cover outlined and disabled header button variants. */
+.v-application :is(.v-card__title, .v-expansion-panel-header, .v-toolbar, .panel-header, .panel-title) {
+    --gb-button-bg: var(--gb-header-button-bg);
+    --gb-button-disabled: var(--gb-header-button-bg);
+}
+
+.v-application :is(.v-card__title, .v-expansion-panel-header, .v-toolbar, .panel-header, .panel-title) .v-btn:not(.primary):not(.success):not(.warning):not(.error):not(.info):not(.v-tab):not(.v-btn--fab) {
+    background-color: var(--gb-header-button-bg) !important;
+}
+
+/* Give flat header actions a visible hover surface without changing layout. */
+.v-application :is(.v-card__title, .v-expansion-panel-header, .v-toolbar, .panel-header, .panel-title) .v-btn:not(.primary):not(.success):not(.warning):not(.error):not(.info):not(.v-tab):not(.v-btn--fab):not(.v-btn--disabled):not(:disabled):hover {
+    background-color: var(--gb-bg3) !important;
+}
+
+/* 09. MACRO GROUPS, COUNT PILLS AND CATEGORY SETTINGS
+   -------------------------------------------------------------------------- */
+/* Count chips and settings controls use the shared secondary header size.
+   Only neutral count chips are restyled; semantic status chips remain intact. */
+.v-application .v-card .v-expansion-panel-header:has(.v-chip):has(.v-btn) :is(.v-chip:not(.primary):not(.success):not(.warning):not(.error):not(.info), .v-btn--icon:not(.primary):not(.success):not(.warning):not(.error)) {
+    background-color: var(--gb-header-button-bg) !important;
+    color: var(--gb-chip-fg) !important;
+    height: var(--gb-subheader-control) !important;
+    min-height: var(--gb-subheader-control) !important;
+    min-width: var(--gb-subheader-control) !important;
+    border-radius: var(--gb-radius) !important;
+    border: 0 !important;
+    margin: 0 var(--gb-space-xs) !important;
+    justify-content: center;
+    align-self: center;
+}
+
+.v-application .v-card .v-expansion-panel-header:has(.v-chip):has(.v-btn) .v-chip {
+    font-size: var(--gb-type-small) !important;
+    font-weight: 500 !important;
+    padding-inline: var(--gb-space-xs) !important;
+}
+
+/* Compact macro groups; keep the action and parameter arrow together. */
+.v-application .v-expansion-panel-content .app-btn-group--divided {
+    display: inline-flex !important;
+    gap: var(--gb-macro-split-gap);
+    margin-inline-end: var(--gb-macro-gap) !important;
+    margin-block: calc(var(--gb-space-sm) / 2) !important;
+    align-items: center;
+    vertical-align: middle;
+    max-width: 100%;
+}
+
+/* Macro actions and their parameter arrows must remain recognizable buttons,
+   including text-style variants used by split button groups. */
+.v-application .v-expansion-panel-content .app-btn-group--divided > .v-btn:not(.primary):not(.success):not(.warning):not(.error):not(.info) {
+    background-color: var(--gb-button-bg) !important;
+}
+
+/* Smaller action buttons, with the shared theme radius. */
+.v-application .v-expansion-panel-content .app-btn-group--divided > .v-btn {
+    height: var(--gb-macro-height) !important;
+    min-width: 0 !important;
+    padding-inline: var(--gb-macro-padding) !important;
+    border-radius: var(--gb-radius) !important;
+}
+
+/* Normalize macro labels only; never change the underlying command name.
+   Parameter arrows and other controls retain their existing typography. */
+.v-application .v-expansion-panel-content .app-btn-group--divided > .v-btn:not(.px-0),
+.v-application .v-expansion-panel-content .app-btn-group--divided > .v-btn:not(.px-0) .v-btn__content {
+    text-transform: uppercase !important;
+    font-family: var(--gb-font-ui) !important;
+    font-size: var(--gb-type-control) !important;
+    font-weight: 500 !important;
+    letter-spacing: 0 !important;
+}
+
+/* Keep the small gap between split macro actions. */
+.v-application .v-expansion-panel-content .app-btn-group--divided > .v-btn:not(:last-child) {
+    margin-right: 0 !important;
+}
+
+.v-application .v-expansion-panel-content .app-btn-group--divided > .v-btn.px-0 {
+    min-width: var(--gb-macro-arrow-width) !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+/* Centre the dropdown glyph within its own button, not the action group. */
+.v-application .v-expansion-panel-content .app-btn-group--divided > .v-btn.px-0 .v-btn__content {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100%;
+    height: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.v-application .v-expansion-panel-content .app-btn-group--divided > .v-btn.px-0 .v-icon {
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1;
+}
+
+/* Nested sections share one separator and one spacing system on every page.
+   The outer card provides the final border; no duplicate native panel line. */
+.v-application .v-card .v-expansion-panel {
+    border: 0 !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+}
+
+.v-application .v-card .v-expansion-panel::after {
+    border: 0 !important;
+}
+
+.v-application .v-card .v-expansion-panel:has(~ .v-expansion-panel) {
+    border-bottom: var(--gb-border-width) solid var(--gb-section-divider) !important;
+}
+
+/* Vuetify adds space around active panels in default/accordion groups.
+   Reset both adjacent-panel states so every heading starts at the same
+   distance from its preceding separator, including after collapsing. */
+.v-application .v-card .v-expansion-panels > .v-expansion-panel,
+.v-application .v-card .v-expansion-panels > .v-expansion-panel--active,
+.v-application .v-card .v-expansion-panels > .v-expansion-panel--active + .v-expansion-panel {
+    margin-block: 0 !important;
+}
+
+/* Remove duplicate sibling dividers only inside nested expansion groups. */
+.v-application .v-card .v-expansion-panels:has(> .v-expansion-panel) > :is(.v-divider, hr) {
+    display: none !important;
+}
+
+.v-application .v-card .v-expansion-panels {
+    margin-bottom: 0 !important;
+}
+
+/* Disabled controls must remain visibly distinct, including macro buttons. */
+.v-application .v-btn:is(.v-btn--disabled, :disabled):not(.v-btn--text):not(.v-btn--outlined) {
+    background-color: var(--gb-button-disabled) !important;
+    color: var(--gb-button-disabled-fg) !important;
+    filter: none;
+}
+
+.v-application .v-btn:is(.v-btn--disabled, :disabled) .v-icon {
+    color: var(--gb-button-disabled-fg) !important;
+}
+
+/* 10. STATUS ICONS — VUETIFY SEMANTIC COLOURS
+   -------------------------------------------------------------------------- */
+/* Fluidd uses mdiSvg. Match explicit colour utilities, not the shape of an
+   icon or legacy mdi-* glyph classes. A check or alert can represent different
+   states, so never infer success or failure from its artwork alone.
+   Explicit status takes precedence over neutral header/navigation styling.
+   Disabled controls and filled semantic buttons keep their own contrast. */
+.v-application .v-icon:is(.success--text, .green--text):not(.v-btn--disabled .v-icon, :disabled .v-icon, .v-icon--disabled) {
+    color: var(--gb-status-ok) !important;
+}
+
+.v-application .v-icon:is(.warning--text, .yellow--text, .orange--text):not(.v-btn--disabled .v-icon, :disabled .v-icon, .v-icon--disabled) {
+    color: var(--gb-status-warn) !important;
+}
+
+.v-application .v-icon:is(.info--text, .blue--text):not(.v-btn--disabled .v-icon, :disabled .v-icon, .v-icon--disabled) {
+    color: var(--gb-blue) !important;
+}
+
+/* Error is last: it wins if a component supplies conflicting status classes. */
+.v-application .v-icon:is(.error--text, .red--text):not(.v-btn--disabled .v-icon, :disabled .v-icon, .v-icon--disabled) {
+    color: var(--gb-status-error) !important;
+}
+
+/* Filled semantic buttons need matching icon contrast, including emergency
+   controls. Do not recolour sensor icons or arbitrary inline RGB swatches. */
+.v-application .v-btn:is(.primary, .success, .warning, .error):not(.v-btn--text):not(.v-btn--outlined):not(.v-btn--disabled):not(:disabled) .v-icon {
+    color: inherit !important;
+}
+
+/* 11. ICONS — DEFAULT AND DECORATIVE COLOURS
+   -------------------------------------------------------------------------- */
+/* Keep Fluidd's original SVG glyphs; only adjust their currentColor. */
+.v-application .v-icon {
+    color: var(--gb-fg-muted);
+}
+
+/* Neutral title-bar icons use the accent. Section 10 has higher specificity
+   for explicit status colours. Inline sensor swatches and disabled icons
+   are excluded so their information is never obscured. */
+.v-application :is(.v-card__title, .v-expansion-panel-header, .v-toolbar:not(.v-app-bar)) .v-icon:where(:not([style*="color"], .v-icon--disabled, .v-btn--disabled .v-icon, :disabled .v-icon)),
+.fluidd :is(.panel-header, .panel-title) .v-icon:where(:not([style*="color"], .v-icon--disabled, .v-btn--disabled .v-icon, :disabled .v-icon)) {
+    color: var(--gb-yellow) !important;
+}
+
+/* Active sidebar icon accent; explicit status colours retain priority. */
+.v-navigation-drawer .v-list-item--active .v-icon:where(:not([style*="color"], .v-icon--disabled, .v-btn--disabled .v-icon, :disabled .v-icon)) {
+    color: var(--gb-yellow) !important;
+}
+
+/* 12. SLIDERS, PROGRESS BARS AND SWITCHES
+   -------------------------------------------------------------------------- */
+/* Vuetify 2 uses v-input__slider on the input wrapper and v-slider
+   inside its slot. Clear only control wrappers, never the track or thumb.
+   :has() also covers slots containing a slider in other Fluidd builds. */
+.v-application :is(.v-input__slider, .v-input--slider, .v-input--switch, .v-slider, .v-switch) .v-input__slot,
+.v-application .v-input__slot:has(.v-slider, .v-selection-control),
+.v-application :is(.v-input--slider, .v-input--switch, .v-slider, .v-switch) .v-field {
+    background-color: transparent !important;
+    border: 0 !important;
+}
+
+.v-slider__track-container {
+    border: 0 !important;
+    background: transparent !important;
+}
+
+.v-slider__track-background,
+.v-slider-track__background {
+    background-color: var(--gb-bg3) !important;
+    opacity: 0.85 !important;
+}
+
+.v-slider__track-fill,
+.v-slider__thumb,
+.v-slider-track__fill,
+.v-slider-thumb {
+    background-color: var(--gb-yellow) !important;
+    color: var(--gb-yellow) !important;
+}
+
+.v-progress-linear__determinate {
+    background-color: var(--gb-green) !important;
+}
+
+.v-application .v-input--switch .v-input--selection-controls__track {
+    background-color: var(--gb-switch-off-track) !important;
+    opacity: 1 !important;
+    border: 0 !important;
+}
+
+.v-application .v-input--switch .v-input--selection-controls__thumb {
+    background-color: var(--gb-switch-off-thumb) !important;
+    color: var(--gb-switch-off-thumb) !important;
+}
+
+.v-application .v-input--switch .v-input--selection-controls__ripple {
+    color: var(--gb-switch-off-thumb) !important;
+}
+
+/* Enabled switch: same yellow accent as sliders and selected controls. */
+.v-application .v-input--switch:is(.v-input--is-label-active, .v-input--is-dirty) .v-input--selection-controls__track {
+    background-color: var(--gb-switch-on-track) !important;
+}
+
+.v-application .v-input--switch:is(.v-input--is-label-active, .v-input--is-dirty) .v-input--selection-controls__thumb {
+    background-color: var(--gb-switch-on-thumb) !important;
+    color: var(--gb-switch-on-thumb) !important;
+}
+
+.v-application .v-input--switch:is(.v-input--is-label-active, .v-input--is-dirty) .v-input--selection-controls__ripple {
+    color: var(--gb-switch-on-thumb) !important;
+}
+
+/* 13. CONSOLE AND FILE EDITOR
+   -------------------------------------------------------------------------- */
+.console-wrapper,
+.filesystem-wrapper,
+.cm-editor,
+.CodeMirror {
+    background-color: var(--gb-bg0) !important;
+    color: var(--gb-fg) !important;
+}
+
+/* Fluidd's ConsoleItem and ConsoleCommand expose these stable classes.
+   Scope monospace to log entries and the G-code input, never to the toolbar
+   or Send button. Code editors retain their existing monospace rule. */
+.v-application .console-item,
+.v-application .console-item :is(span, a, p, pre, code, mark):where(:not(.v-icon, .v-btn *, button *, .v-icon *)),
+.v-application .console-command :is(input, textarea),
+.v-application :is(.cm-content, .cm-line, .CodeMirror-code) {
+    font-family: var(--gb-font-mono) !important;
+    font-variant-numeric: tabular-nums;
+}
+
+.v-application .console-item,
+.v-application .console-command :is(input, textarea) {
+    font-size: var(--gb-type-code);
+}
+
+.cm-gutters,
+.cm-gutter,
+.CodeMirror-gutters {
+    background-color: var(--gb-bg1) !important;
+    color: var(--gb-fg-dim) !important;
+    border-color: var(--gb-border) !important;
+}
+
+/* 14. CAMERA / WEBCAM
+   -------------------------------------------------------------------------- */
+.webcamImage,
+.camera-panel,
+.camera-stream {
+    border: var(--gb-border-width) solid var(--gb-border) !important;
+    border-radius: var(--gb-radius) !important;
+    overflow: hidden;
+}
+
+/* 15. CHART TOOLTIP
+   Note: Fluidd renders thermal series in ECharts canvas. Set each sensor's
+   line colour using the coloured icon beside its name in the Thermals list.
+   These rules only style the HTML tooltip, not the canvas-rendered series.
+   Area-fill opacity must be changed in the chart configuration if supported. */
+.echarts-tooltip {
+    background-color: var(--gb-bg0) !important;
+    color: var(--gb-fg) !important;
+    border: var(--gb-border-width) solid var(--gb-border) !important;
+    border-radius: var(--gb-radius) !important;
+}
+
+/* 16. FLAT SURFACES, DIVIDERS AND SCROLLBARS
+   -------------------------------------------------------------------------- */
+/* Global flat design. The repeated :not(#gb-unused) is intentional: it adds
+   ID-level specificity without matching a real ID or requiring markup changes.
+   This beats Vuetify elevation utilities and component-scoped shadows,
+   including split-button wrappers. Keep outlines, borders, hover brightness
+   and the modal scrim intact. Do not remove the specificity guard. */
+html:not(#gb-unused):not(#gb-unused) *,
+html:not(#gb-unused):not(#gb-unused) *::before,
+html:not(#gb-unused):not(#gb-unused) *::after {
+    box-shadow: none !important;
+    text-shadow: none !important;
+}
+
+/* Remove filter-based shadows from UI surfaces and split-button groups.
+   Button hover/active brightness remains defined in section 08. */
+html:not(#gb-unused) :is(.app-btn-group--divided, .v-btn-toggle, .v-card,
+    .v-sheet, .v-menu__content, .v-autocomplete__content, .v-dialog,
+    .v-toolbar, .v-expansion-panel, .v-tooltip__content),
+html:not(#gb-unused) :is(.app-btn-group--divided, .v-btn, .v-card,
+    .v-menu__content, .v-sheet)::before,
+html:not(#gb-unused) :is(.app-btn-group--divided, .v-btn, .v-card,
+    .v-menu__content, .v-sheet)::after,
+html:not(#gb-unused) .v-btn:not(:hover):not(:active),
+html:not(#gb-unused) [style*="drop-shadow"] {
+    filter: none !important;
+}
+
+/* A single flat separator replaces the shadow beneath card toolbars. */
+.v-application .v-card .v-toolbar:not(.v-app-bar) {
+    border-bottom: var(--gb-border-width) solid var(--gb-border) !important;
+}
+
+.v-application .v-divider,
+.v-application hr {
+    border-color: var(--gb-border) !important;
+}
+
+::-webkit-scrollbar {
+    width: var(--gb-scrollbar-size);
+    height: var(--gb-scrollbar-size);
+}
+
+::-webkit-scrollbar-track {
+    background-color: var(--gb-bg0);
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: var(--gb-bg3);
+    border-radius: var(--gb-radius);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: var(--gb-bg4);
+}
+
+/* 17. RESPONSIVE GEOMETRY AND TYPOGRAPHY
+   -------------------------------------------------------------------------- */
+/* Preserve the original touch sizing on wide touch displays. */
+@media (pointer: coarse) and (min-width: 960px) {
+    :root {
+        --gb-subheader-control: var(--gb-control-touch);
+        --gb-subheader-icon: var(--gb-action-icon-size);
+        --gb-header-height: var(--gb-control-touch);
+        --gb-control-height: var(--gb-control-touch);
+        --gb-macro-arrow-width: var(--gb-macro-touch-height);
+    }
+}
+
+/* Compact, consistent sizing on phones and narrow touch tablets. Keep the
+   native layout, emergency FAB, sliders, chart canvas and camera controls. */
+@media (max-width: 600px), (pointer: coarse) and (max-width: 959px) {
+    :root {
+        --gb-mobile-control:       40px;
+        --gb-mobile-compact:       36px;
+        --gb-mobile-table-heading: 34px;
+        --gb-mobile-table-row:     36px;
+        --gb-mobile-app-title:     18px;
+        --gb-control-height:       var(--gb-mobile-control);
+        --gb-header-height:        var(--gb-mobile-control);
+        --gb-subheader-control:    var(--gb-mobile-compact);
+        --gb-subheader-icon:       var(--gb-action-icon-size);
+        --gb-table-heading-height: var(--gb-mobile-table-heading);
+        --gb-macro-arrow-width:    var(--gb-mobile-control);
+        --gb-macro-gap:            var(--gb-space-sm);
+        --gb-type-code:            var(--gb-type-small);
+    }
+
+    /* Fluidd's card-heading and status slots may use their own type sizes.
+       Normalize the text hierarchy, not the glyphs or telemetry displays. */
+    .v-application :is(.v-card__title, .v-card .v-toolbar__title, .panel-title, .panel-header) {
+        font-size: var(--gb-type-title) !important;
+        line-height: 1.25 !important;
+    }
+
+    .v-application .v-card__title {
+        padding: var(--gb-header-padding) var(--gb-space-md) !important;
+        min-height: calc(var(--gb-header-height) + 2 * var(--gb-header-padding));
+    }
+
+    .v-application .card-heading > .row > .col:first-child {
+        min-width: 0;
+        white-space: normal !important;
+        overflow-wrap: anywhere;
+    }
+
+    .v-application .card-heading .font-weight-light:not(.v-icon) {
+        font-size: var(--gb-type-title) !important;
+        line-height: 1.25 !important;
+    }
+
+    .v-application :is(.v-card__text, .v-card__subtitle, .v-list-item__title,
+        .v-dialog__content, .v-menu__content, .v-expansion-panel-content__wrap) {
+        font-size: var(--gb-type-body) !important;
+        line-height: var(--gb-type-leading) !important;
+    }
+
+    /* Override ordinary Vuetify text utilities, not headings or large live
+       values. Explicit caption/secondary and code sizes remain separate. */
+    .v-application :is(.v-card, .v-dialog, .v-menu__content, .v-navigation-drawer)
+        :is(.text-body-1, .text-body-2, .body-1, .body-2):not(.v-icon, .v-btn, .v-btn *, .v-icon *, .console-item, .console-item *) {
+        font-size: var(--gb-type-body) !important;
+        line-height: var(--gb-type-leading) !important;
+    }
+
+    .v-application :is(.v-card, .v-dialog, .v-menu__content)
+        :is(.text-caption, .caption, .v-list-item__subtitle, .v-messages):not(.v-icon, .v-icon *) {
+        font-size: var(--gb-type-small) !important;
+    }
+
+    .v-application :is(.v-input, .v-text-field input, .v-text-field textarea,
+        .v-select__selection, .v-label, .v-input__append-inner .v-input__icon,
+        .v-text-field__prefix, .v-text-field__suffix):not(.v-icon) {
+        font-size: var(--gb-type-body) !important;
+    }
+
+    /* Keep floating labels readable; Vuetify scales active labels itself. */
+    .v-application .v-text-field .v-label {
+        font-size: var(--gb-type-body) !important;
+    }
+
+    .v-application .v-expansion-panel-header {
+        font-size: var(--gb-subheader-font) !important;
+    }
+
+    /* The main toolbar keeps its native height and visible actions. The
+       printer title uses the same UI family instead of Fluidd's Raleway. */
+    .v-application .v-app-bar .printer-title {
+        font-family: var(--gb-font-ui) !important;
+        font-size: var(--gb-mobile-app-title) !important;
+        font-weight: 400 !important;
+    }
+
+    .v-application .v-app-bar .toolbar-title {
+        min-width: 0;
+        padding-left: var(--gb-space-xs) !important;
+    }
+
+    /* Standard action buttons use a shared height and type size regardless
+       of their Vuetify size class. Exclude FABs, tabs and inline micro-actions. */
+    .v-application :is(.v-card, .v-dialog, .v-menu__content) .v-btn:not(.v-btn--fab):not(.v-tab):not(.v-size--x-small):not(.v-expansion-panel-header .v-btn):not(.v-btn-toggle > .v-btn):not(.app-btn-group--divided > .v-btn) {
+        height: var(--gb-mobile-control) !important;
+        min-height: var(--gb-mobile-control) !important;
+        max-width: 100%;
+    }
+
+    .v-application :is(.v-card, .v-dialog, .v-menu__content) .v-btn--icon:not(.v-btn--fab):not(.v-size--x-small):not(.v-expansion-panel-header .v-btn):not(.v-btn-toggle > .v-btn):not(.app-btn-group--divided > .v-btn) {
+        width: var(--gb-mobile-control) !important;
+        min-width: var(--gb-mobile-control) !important;
+        padding: 0 !important;
+    }
+
+    .v-application .v-btn:not(.v-btn--icon):not(.v-btn--fab):not(.v-tab):not(.v-size--x-small):not(.v-btn-toggle > .v-btn) {
+        font-size: var(--gb-type-control) !important;
+        letter-spacing: 0 !important;
+    }
+
+    /* AppNamedSlider: align the reset and lock actions with the value and
+       slider rows. Fluidd's native prepend offsets assume 28px icon buttons.
+       Scope this to named-slider forms, never unrelated text fields or FABs. */
+    .v-application form:has(> .app-named-container):has(> .v-input__slider) .app-named-container {
+        row-gap: var(--gb-space-xs);
+    }
+
+    /* Stack the label and field in the compact layout, including touch
+       tablets where Vuetify would otherwise switch to a side-by-side label. */
+    .v-application form:has(> .app-named-container):has(> .v-input__slider) > .app-named-container > :is(.col, .col-12) {
+        flex: 0 0 100% !important;
+        max-width: 100% !important;
+        min-width: 0;
+    }
+
+    .v-application form:has(> .app-named-container):has(> .v-input__slider) :is(.app-named-container .v-text-field, .v-input__slider) {
+        align-items: center !important;
+        margin-block: 0 !important;
+        padding-block: 0 !important;
+    }
+
+    .v-application form:has(> .app-named-container):has(> .v-input__slider) > .v-input.v-input__slider {
+        margin-block-start: var(--gb-space-xs) !important;
+    }
+
+    .v-application form:has(> .app-named-container):has(> .v-input__slider) :is(.app-named-container .v-text-field, .v-input__slider) > .v-input__prepend-outer {
+        align-self: center !important;
+        display: flex;
+        align-items: center;
+        flex: 0 0 auto;
+        margin: 0 !important;
+        margin-inline-end: var(--gb-space-sm) !important;
+    }
+
+    .v-application form:has(> .app-named-container):has(> .v-input__slider) :is(.app-named-container .v-text-field, .v-input__slider) > .v-input__prepend-outer > .v-btn--icon {
+        width: var(--gb-mobile-control) !important;
+        min-width: var(--gb-mobile-control) !important;
+        height: var(--gb-mobile-control) !important;
+        min-height: var(--gb-mobile-control) !important;
+        margin: 0 !important;
+    }
+
+    .v-application form:has(> .app-named-container):has(> .v-input__slider) :is(.app-named-container .v-text-field, .v-input__slider) > .v-input__control > .v-input__slot {
+        min-height: var(--gb-mobile-control) !important;
+        margin-block: 0 !important;
+        align-items: center !important;
+    }
+
+    .v-application form:has(> .app-named-container):has(> .v-input__slider) > .v-input__slider .v-slider--horizontal {
+        min-height: var(--gb-mobile-control) !important;
+    }
+
+    /* Numeric step selectors remain compact and equally sized within each
+       group. Movement and homing actions keep the standard control height. */
+    .v-application .v-btn-toggle:not(.v-btn-toggle--group) > .v-btn {
+        height: var(--gb-mobile-compact) !important;
+        min-height: var(--gb-mobile-compact) !important;
+    }
+
+    /* Macro groups wrap as units; long names wrap inside the action instead
+       of pushing the split dropdown beyond the panel. */
+    .v-application .v-expansion-panel-content .app-btn-group--divided {
+        margin-block: calc(var(--gb-space-xs) / 2) !important;
+        max-width: calc(100% - var(--gb-macro-gap));
+        align-items: stretch;
+    }
+
+    .v-application .v-expansion-panel-content .app-btn-group--divided > .v-btn {
+        height: auto !important;
+        min-height: var(--gb-macro-height) !important;
+        font-size: var(--gb-type-control) !important;
+        padding-block: var(--gb-space-xs) !important;
+        line-height: 1.25;
+    }
+
+    .v-application .v-expansion-panel-content .app-btn-group--divided > .v-btn:not(.px-0) {
+        min-width: 0 !important;
+        flex: 0 1 auto;
+        white-space: normal;
+    }
+
+    .v-application .v-expansion-panel-content .app-btn-group--divided > .v-btn:not(.px-0) .v-btn__content {
+        min-width: 0;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        flex: 1 1 auto;
+    }
+
+    .v-application .v-expansion-panel-content .app-btn-group--divided > .v-btn.px-0 {
+        width: var(--gb-macro-arrow-width) !important;
+        min-width: var(--gb-macro-arrow-width) !important;
+        flex: 0 0 var(--gb-macro-arrow-width);
+        padding: 0 !important;
+    }
+
+    /* Table headers no longer inherit the expansion-header button height.
+       Data rows may grow for wrapped content; preserve horizontal scrolling. */
+    .v-application :is(.v-data-table, .v-simple-table) tbody td {
+        height: var(--gb-mobile-table-row) !important;
+        font-size: var(--gb-type-body) !important;
+        line-height: 1.35 !important;
+    }
+
+    .v-application :is(.v-data-table, .v-simple-table) tbody td :is(.text-body-1, .text-body-2, .body-1, .body-2):not(.v-icon, .v-icon *) {
+        font-size: var(--gb-type-body) !important;
+    }
+
+    /* Console lines and command input stay compact and monospaced. */
+    .v-application .console-item,
+    .v-application .console-item :is(span, a, p, pre, code, mark):where(:not(.v-icon, .v-btn *, button *, .v-icon *)),
+    .v-application .console-command :is(input, textarea) {
+        font-size: var(--gb-type-code) !important;
+        line-height: var(--gb-type-leading) !important;
+    }
+}
